@@ -30,7 +30,7 @@ rm -rf "$WORK" "$STAGE" "$BUILD"
 mkdir -p "$WORK" "$BUILD/DEBIAN"
 
 echo "[build-iio] 下载 iio-sensor-proxy ${VER}"
-wget -q "https://gitlab.freedesktop.org/hadess/iio-sensor-proxy/-/archive/${VER}/iio-sensor-proxy-${VER}.tar.gz" \
+wget     -q     "https://github.com/hadess/iio-sensor-proxy/archive/refs/tags/3.9.tar.gz"\
      -O "$WORK/src.tar.gz"
 tar -xzf "$WORK/src.tar.gz" -C "$WORK"
 
