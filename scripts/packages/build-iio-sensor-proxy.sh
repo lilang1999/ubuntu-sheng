@@ -30,9 +30,9 @@ rm -rf "$WORK" "$STAGE" "$BUILD"
 mkdir -p "$WORK" "$BUILD/DEBIAN"
 
 echo "[build-iio] 下载 iio-sensor-proxy ${VER}"
-wget     -q     "https://github.com/hadess/iio-sensor-proxy/archive/refs/tags/3.9.tar.gz"\
-     -O "$WORK/src.tar.gz"
-tar -xzf "$WORK/src.tar.gz" -C "$WORK"
+# GitHub hadess/iio-sensor-proxy 已归档（最高 tag 2.8，无 3.9）；上游已迁移至 freedesktop GitLab，3.9 tag 在此
+     git clone --depth 1 --branch 3.9 https://gitlab.freedesktop.org/hadess/iio-sensor-proxy.git "$WORK/iio-sensor-proxy-${VER}"
+
 
 if ! command -v meson >/dev/null 2>&1; then
   pip3 install --user --upgrade meson
